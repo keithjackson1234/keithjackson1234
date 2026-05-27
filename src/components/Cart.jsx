@@ -1,10 +1,21 @@
 import { X, Plus, Minus, Trash2, ShoppingBag, Tag } from 'lucide-react'
-import { useState } from 'react'
+import { useState, useRef } from 'react'
+import { gsap } from 'gsap'
+import { useGSAP } from '@gsap/react'
 
 export default function Cart({ cart, onClose, onUpdate, onRemove, onCheckout }) {
   const [promo, setPromo]         = useState('')
   const [promoApplied, setPromoApplied] = useState(false)
   const [promoError, setPromoError]     = useState('')
+
+  const backdropRef = useRef(null)
+  const panelRef    = useRef(null)
+
+  // Slide panel in from right + fade backdrop on mount; cleanup is automatic on unmount
+  useGSAP(() => {
+    gsap.from(backdropRef.current, { autoAlpha: 0, duration: 0.3, ease: 'none' })
+    gsap.from(panelRef.current,    { x: '100%',   duration: 0.35, ease: 'power3.out' })
+  })
 
   const subtotal  = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0)
   const discount  = promoApplied ? subtotal * 0.1 : 0
@@ -23,12 +34,13 @@ export default function Cart({ cart, onClose, onUpdate, onRemove, onCheckout }) 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+      <div ref={backdropRef}
+           className="absolute inset-0 bg-black/50 backdrop-blur-sm"
            onClick={onClose} />
 
-      {/* Panel */}
-      <div className="relative bg-white w-full max-w-md h-full flex flex-col shadow-2xl
-                      animate-slide-in-right">
+      {/* Panel — GSAP slide-in replaces the old CSS animate-slide-in-right */}
+      <div ref={panelRef}
+           className="relative bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
         {/* Header */}
         <div className="bg-sbgreen-700 px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3 text-white">
