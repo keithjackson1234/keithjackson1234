@@ -8,32 +8,38 @@
   }
   body {
     font-family: 'Lato', system-ui, sans-serif;
-    background-color: #f7f3ed;
-    color: #1e3932;
+    background-color: #faf6f0;
+    color: #2b2420;
   }
   ::-webkit-scrollbar {
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #d4e9e2;
+    background: #f3e0cd;
   }
   ::-webkit-scrollbar-thumb {
-    background: #00704a;
+    background: #a85c2c;
     border-radius: 3px;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-sbgreen-500 text-white font-bold px-6 py-3 rounded-full
-           hover:bg-sbgreen-600 active:scale-95 transition-all duration-200
-           focus:outline-none focus:ring-2 focus:ring-sbgreen-400 focus:ring-offset-2;
+    @apply bg-clay-500 text-white font-bold px-6 py-3 rounded-full
+           hover:bg-clay-600 active:scale-95 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-clay-400 focus:ring-offset-2;
   }
   .btn-outline {
-    @apply border-2 border-sbgreen-500 text-sbgreen-500 font-bold px-6 py-3 rounded-full
-           hover:bg-sbgreen-500 hover:text-white active:scale-95 transition-all duration-200;
+    @apply border-2 border-clay-500 text-clay-500 font-bold px-6 py-3 rounded-full
+           hover:bg-clay-500 hover:text-white active:scale-95 transition-all duration-200;
   }
   .card {
     @apply bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }
