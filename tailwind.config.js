@@ -4,20 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        sbgreen: {
-          50:  '#f0f9f4',
-          100: '#d4e9e2',
-          200: '#a9d3c5',
-          300: '#7ebca8',
-          400: '#53a58b',
-          500: '#00704a',
-          600: '#006241',
-          700: '#1e3932',
-          800: '#172c26',
-          900: '#0e1f1a',
+        clay: {
+          50:  '#fbf3ec',
+          100: '#f3e0cd',
+          200: '#e6c19c',
+          300: '#d69c68',
+          400: '#c67a42',
+          500: '#a85c2c',
+          600: '#8a4823',
+          700: '#5c3018',
+          800: '#3d2313',
+          900: '#241409',
         },
-        sbgold: '#cba258',
-        sbcream: '#f7f3ed',
+        gold:  '#d9a441',
+        cream: '#faf6f0',
+        ink:   '#2b2420',
       },
       fontFamily: {
         sans: ['Lato', 'system-ui', 'sans-serif'],
