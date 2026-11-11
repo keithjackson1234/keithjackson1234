@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kann · Jus de canne</title>
+<meta name="description" content="Jus de canne à sucre de Guadeloupe, pressé à la minute." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  /* ───────────────────────────────────────────────
+     Palette : washi (papier), sumi (encre), canne,
+     et les trois couleurs du madras guadeloupéen.
+     ─────────────────────────────────────────────── */
+  :root {
+    --washi: #F3EDE1;
+    --washi-deep: #E9E0CF;
+    --sumi: #1D1B17;
+    --sumi-soft: #5A554C;
+    --kann: #4F6B3A;        /* vert tige de canne   */
+    --kann-light: #9DB36B;  /* jeune feuille        */
+    --kann-node: #C9B27A;   /* nœud, paille         */
+    --madras-red: #C2362B;  /* rouge madras / hanko */
+    --madras-gold: #E3A92F; /* jaune madras         */
+    --madras-orange: #D9692A;
+    --line: rgba(29, 27, 23, .14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--washi);
+    color: var(--sumi);
+    font-family: "Zen Kaku Gothic New", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Grain de papier washi */
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(rgba(29,27,23,.035) 1px, transparent 1px),
+      radial-gradient(rgba(29,27,23,.025) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 2px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* ───────── Navigation ───────── */
+  nav {
+    position: relative; z-index: 3;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px clamp(16px, 5vw, 72px);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--sumi);
+  }
+  .logo-mark {
+    width: 38px; height: 38px;
+    border: 1.5px solid var(--sumi);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: "Shippori Mincho", serif;
+    font-size: 18px; font-weight: 700;
+  }
+  .logo-word {
+    font-family: "Shippori Mincho", serif;
+    font-weight: 800; letter-spacing: .32em; font-size: 15px;
+  }
+  .nav-links { display: flex; gap: clamp(18px, 3vw, 40px); list-style: none; }
+  .nav-links a {
+    color: var(--sumi-soft); text-decoration: none;
+    font-size: 13px; letter-spacing: .14em;
+    position: relative; padding-bottom: 4px;
+    transition: color .3s;
+  }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: 0;
+    width: 0; height: 1px; background: var(--madras-red);
+    transition: width .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav-links a:hover { color: var(--sumi); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ───────── Contenu ───────── */
+  .stage {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    padding: 0 clamp(16px, 5vw, 72px);
+  }
+
+  .copy { position: relative; padding: 24px 0 48px; max-width: 620px; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-size: 12px; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--sumi-soft);
+    margin-bottom: 32px;
+  }
+  .eyebrow::before {
+    content: ""; width: 36px; height: 1px; background: var(--madras-red);
+  }
+
+  h1 {
+    font-family: "Shippori Mincho", serif;
+    font-weight: 700;
+    font-size: clamp(42px, 6.4vw, 92px);
+    line-height: 1.04;
+    letter-spacing: -.01em;
+  }
+  h1 .kreyol {
+    display: block;
+    font-weight: 500;
+    font-style: normal;
+    color: var(--kann);
+  }
+  h1 em {
+    font-style: normal;
+    position: relative;
+    white-space: nowrap;
+  }
+  /* Coup de pinceau sous le mot */
+  h1 em::after {
+    content: "";
+    position: absolute; left: -2%; right: -2%; bottom: .08em;
+    height: .16em;
+    background: var(--madras-gold);
+    opacity: .55;
+    border-radius: 40% 60% 50% 40% / 60% 40% 60% 40%;
+    z-index: -1;
+    transform-origin: left;
+    animation: brush 1.2s .9s cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  .lede {
+    margin-top: 28px;
+    max-width: 46ch;
+    font-size: clamp(15px, 1.25vw, 17px);
+    line-height: 1.85;
+    color: var(--sumi-soft);
+  }
+
+  .actions {
+    margin-top: 44px;
+    display: flex; flex-wrap: wrap; gap: 14px;
+  }
+  .btn {
+    --pad-x: 30px;
+    position: relative;
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 18px var(--pad-x);
+    font: 500 15px/1 "Zen Kaku Gothic New", sans-serif;
+    letter-spacing: .08em;
+    text-decoration: none;
+    border-radius: 2px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), color .35s, border-color .35s;
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .btn:hover svg { transform: translateX(4px); }
+  .btn:focus-visible { outline: 2px solid var(--madras-red); outline-offset: 3px; }
+
+  .btn-primary {
+    background: var(--sumi);
+    color: var(--washi);
+    border: 1.5px solid var(--sumi);
+  }
+  /* L'encre rouge du hanko monte au survol */
+  .btn-primary::before {
+    content: ""; position: absolute; inset: 0;
+    background: var(--madras-red);
+    transform: translateY(101%);
+    transition: transform .45s cubic-bezier(.2,.7,.2,1);
+    z-index: -1;
+  }
+  .btn-primary { z-index: 0; }
+  .btn-primary:hover { border-color: var(--madras-red); }
+  .btn-primary:hover::before { transform: translateY(0); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--sumi);
+    border: 1.5px solid var(--sumi);
+  }
+  .btn-ghost:hover { background: var(--washi-deep); }
+
+  .meta {
+    margin-top: 52px;
+    display: flex; flex-wrap: wrap; gap: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+  }
+  .meta div {
+    padding-right: 28px; margin-right: 28px;
+    border-right: 1px solid var(--line);
+  }
+  .meta div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+  .meta strong {
+    display: block;
+    font-family: "Shippori Mincho", serif;
+    font-size: 26px; font-weight: 700;
+  }
+  .meta span { font-size: 12px; letter-spacing: .1em; color: var(--sumi-soft); }
+
+  /* ───────── Visuel ───────── */
+  .visual {
+    position: relative;
+    height: min(78vh, 720px);
+    display: grid; place-items: center;
+  }
+  .sun {
+    position: absolute;
+    width: min(34vw, 440px); aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 38%, #EE8A3C 0%, var(--madras-orange) 45%, var(--madras-red) 100%);
+    top: 8%; right: 6%;
+    opacity: .92;
+    animation: rise 1.8s .2s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .cane-svg {
+    position: relative;
+    height: 100%; width: auto; max-width: 100%;
+    overflow: visible;
+  }
+  .leaf { transform-box: fill-box; animation: sway 7s ease-in-out infinite; }
+  .leaf.l2 { animation-duration: 8.5s; animation-delay: -2s; }
+  .leaf.l3 { animation-duration: 6.5s; animation-delay: -4s; }
+  .leaf.l4 { animation-duration: 9s;   animation-delay: -1s; }
+
+  /* Texte vertical japonais */
+  .tategaki {
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: "Shippori Mincho", serif;
+    font-size: 15px;
+    letter-spacing: .6em;
+    color: var(--sumi);
+    display: flex; gap: 18px; align-items: center;
+  }
+  .tategaki small {
+    font-family: "Zen Kaku Gothic New", sans-serif;
+    font-size: 10px; letter-spacing: .4em; color: var(--sumi-soft);
+  }
+
+  /* Sceau hanko */
+  .hanko {
+    position: absolute;
+    right: 4%; bottom: 10%;
+    width: 84px; height: 84px;
+    background: var(--madras-red);
+    color: var(--washi);
+    border-radius: 6px;
+    display: grid; place-items: center;
+    font-family: "Shippori Mincho", serif;
+    font-weight: 800;
+    font-size: 15px; line-height: 1.15;
+    text-align: center;
+    transform: rotate(-6deg);
+    box-shadow: inset 0 0 0 3px var(--madras-red), inset 0 0 0 5px rgba(243,237,225,.85);
+    animation: stamp .6s 1.6s cubic-bezier(.3,1.6,.5,1) both;
+  }
+
+  /* ───────── Bande madras ───────── */
+  .madras {
+    position: relative; z-index: 2;
+    height: 14px;
+    background:
+      repeating-linear-gradient(90deg,
+        transparent 0 22px, rgba(29,27,23,.25) 22px 24px, transparent 24px 46px),
+      repeating-linear-gradient(90deg,
+        var(--madras-red) 0 46px, var(--madras-gold) 46px 70px,
+        var(--madras-orange) 70px 84px, var(--kann) 84px 100px,
+        var(--madras-gold) 100px 112px, var(--madras-red) 112px 150px);
+  }
+  .footnote {
+    position: relative; z-index: 2;
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 14px clamp(16px, 5vw, 72px) 18px;
+    font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--sumi-soft);
+  }
+
+  /* ───────── Animations ───────── */
+  @keyframes sway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(2.4deg); }
+  }
+  @keyframes rise {
+    from { transform: translateY(40px) scale(.94); opacity: 0; }
+    to   { transform: none; opacity: .92; }
+  }
+  @keyframes brush { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes stamp {
+    from { transform: rotate(-6deg) scale(1.6); opacity: 0; }
+    to   { transform: rotate(-6deg) scale(1); opacity: 1; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .reveal { animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) both; }
+  .d1 { animation-delay: .1s; } .d2 { animation-delay: .25s; }
+  .d3 { animation-delay: .4s; } .d4 { animation-delay: .55s; } .d5 { animation-delay: .7s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* ───────── Responsive ───────── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .stage { grid-template-columns: 1fr; }
+    .visual { order: -1; height: 360px; margin-top: 8px; }
+    .sun { width: 220px; top: 4%; right: 12%; }
+    .cane-svg { height: 360px; width: auto; }
+    .tategaki { display: none; }
+    .hanko { width: 64px; height: 64px; font-size: 12px; right: 6%; bottom: 4%; }
+    .copy { padding-top: 8px; }
+    .eyebrow { margin-bottom: 20px; }
+  }
+  @media (max-width: 520px) {
+    nav { padding: 20px 16px; }
+    .btn { flex: 1 1 100%; justify-content: center; }
+    .meta div { padding-right: 16px; margin-right: 16px; }
+    .meta strong { font-size: 21px; }
+    .footnote span:last-child { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero" aria-labelledby="hero-title">
+
+  <nav>
+    <a class="logo" href="#" aria-label="Kann, accueil">
+      <span class="logo-mark" aria-hidden="true">甘</span>
+      <span class="logo-word">KANN</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#carte">La carte</a></li>
+      <li><a href="#histoire">Notre histoire</a></li>
+      <li><a href="#champs">Nos champs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="stage">
+    <div class="copy">
+      <p class="eyebrow reveal d1">Guadeloupe · Pressé à la minute</p>
+
+      <h1 id="hero-title" class="reveal d2">
+        <span class="kreyol">Kann a sik,</span>
+        la douceur <em>simple</em> de l'île.
+      </h1>
+
+      <p class="lede reveal d3">
+        Cannes de Marie-Galante et de Basse-Terre, coupées au coutelas,
+        pressées devant vous. Un citron vert, un trait de gingembre&nbsp;:
+        rien de plus. Comme un haïku, chaque verre dit l'essentiel.
+      </p>
+
+      <div class="actions reveal d4">
+        <a class="btn btn-primary" href="#commande">
+          Je passe commande
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 12h15M13 6l6 6-6 6" />
+          </svg>
+        </a>
+        <a class="btn btn-ghost" href="#carte">
+          Voir la carte
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="5" y="3.5" width="14" height="17" rx="1" />
+            <path d="M8.5 8h7M8.5 12h7M8.5 16h4" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="meta reveal d5">
+        <div><strong>100%</strong><span>Canne locale</span></div>
+        <div><strong>0 g</strong><span>Sucre ajouté</span></div>
+        <div><strong>3 min</strong><span>Du moulin au verre</span></div>
+      </div>
+    </div>
+
+    <div class="visual" aria-hidden="true">
+      <div class="sun"></div>
+
+      <div class="tategaki">
+        <span>サトウキビ</span>
+        <small>GWADLOUP</small>
+        <span>グアドループ</span>
+      </div>
+
+      <!-- Illustration : tiges de canne, traitées comme un sumi-e -->
+      <svg class="cane-svg" viewBox="0 0 400 640" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="stalk" x1="0" x2="1">
+            <stop offset="0" stop-color="#3B5230" />
+            <stop offset=".45" stop-color="#6E8A45" />
+            <stop offset="1" stop-color="#34492A" />
+          </linearGradient>
+          <linearGradient id="stalkWarm" x1="0" x2="1">
+            <stop offset="0" stop-color="#5E4A2A" />
+            <stop offset=".45" stop-color="#A88A4E" />
+            <stop offset="1" stop-color="#4E3D22" />
+          </linearGradient>
+          <!-- Un nœud de canne, réutilisé -->
+          <g id="node">
+            <rect x="-1" y="-3" width="30" height="6" rx="3" fill="#C9B27A" />
+            <rect x="-1" y="-1" width="30" height="1.4" fill="#1D1B17" opacity=".35" />
+          </g>
+        </defs>
+
+        <!-- Tige 1 (arrière, dorée) -->
+        <g transform="translate(118 70) rotate(-4)">
+          <rect x="0" y="0" width="22" height="580" rx="10" fill="url(#stalkWarm)" />
+          <g transform="scale(.75 1)">
+            <use href="#node" y="96" /><use href="#node" y="196" />
+            <use href="#node" y="300" /><use href="#node" y="398" /><use href="#node" y="496" />
+          </g>
+        </g>
+
+        <!-- Tige 2 (principale) -->
+        <g transform="translate(186 30)">
+          <rect x="0" y="0" width="28" height="620" rx="13" fill="url(#stalk)" />
+          <use href="#node" y="110" /><use href="#node" y="222" />
+          <use href="#node" y="330" /><use href="#node" y="436" /><use href="#node" y="540" />
+        </g>
+
+        <!-- Tige 3 (inclinée) -->
+        <g transform="translate(262 120) rotate(6)">
+          <rect x="0" y="0" width="24" height="540" rx="11" fill="url(#stalk)" opacity=".92" />
+          <g transform="scale(.85 1)">
+            <use href="#node" y="80" /><use href="#node" y="182" />
+            <use href="#node" y="288" /><use href="#node" y="392" /><use href="#node" y="488" />
+          </g>
+        </g>
+
+        <!-- Feuilles : longs coups de pinceau -->
+        <g fill="none" stroke-linecap="round">
+          <path class="leaf"    style="transform-origin: 200px 40px"
+                d="M200 40 C 150 10, 80 30, 18 120" stroke="#4F6B3A" stroke-width="7" />
+          <path class="leaf l2" style="transform-origin: 200px 40px"
+                d="M200 40 C 250 -10, 330 10, 392 90" stroke="#9DB36B" stroke-width="6" />
+          <path class="leaf l3" style="transform-origin: 200px 40px"
+                d="M200 40 C 190 -20, 220 -40, 250 -60" stroke="#4F6B3A" stroke-width="5" />
+          <path class="leaf l4" style="transform-origin: 128px 80px"
+                d="M128 80 C 90 60, 40 90, 0 190" stroke="#9DB36B" stroke-width="5" />
+          <path class="leaf l2" style="transform-origin: 276px 130px"
+                d="M276 130 C 320 90, 370 120, 400 210" stroke="#4F6B3A" stroke-width="6" />
+          <path class="leaf l3" style="transform-origin: 214px 250px"
+                d="M214 250 C 260 220, 300 240, 330 300" stroke="#9DB36B" stroke-width="4" />
+        </g>
+
+        <!-- Tronçon coupé, vu de face, et quelques gouttes de jus -->
+        <g transform="translate(40 560)">
+          <ellipse cx="0" cy="0" rx="26" ry="10" fill="#C9B27A" />
+          <ellipse cx="0" cy="0" rx="18" ry="6" fill="#EADBA8" />
+          <rect x="-26" y="0" width="52" height="40" fill="url(#stalk)" />
+          <ellipse cx="0" cy="40" rx="26" ry="10" fill="#34492A" />
+        </g>
+        <g fill="#E3A92F" opacity=".85">
+          <circle cx="40" cy="528" r="4" />
+          <circle cx="54" cy="508" r="3" />
+          <circle cx="30" cy="500" r="2.4" />
+        </g>
+      </svg>
+
+      <div class="hanko">甘<br />蔗</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="madras" role="presentation"></div>
+    <div class="footnote">
+      <span>Kann · Jus de canne de Guadeloupe</span>
+      <span>Pointe-à-Pitre — Ouvert 7j/7</span>
+    </div>
+  </div>
+
+</section>
+
+</body>
+</html>
